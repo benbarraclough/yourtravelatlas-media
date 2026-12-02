@@ -1,0 +1,241 @@
+{
+  "issue": 29,
+  "slug": "029-extraordinary-places-people-call-home",
+  "category": "WORLDWIDE / UNUSUAL SETTLEMENTS",
+  "cover_country": "WORLDWIDE",
+  "headline": "7 Extraordinary Places People Call Home",
+  "dek": "Homes carved into rock, floating on lakes and hidden underground",
+  "content_type": "discovery",
+  "strategy": "architecture_and_experience_led",
+  "editorial_version": 7,
+  "editorial_status": "production_pending_QA",
+  "public_numbers": false,
+  "no_cta": true,
+  "format": "seven-distinctive-settlements",
+  "effort_level": "varied",
+  "editorial_intent": "Show how communities have adapted architecture to striking landscapes; each stop has a tangible visitor experience.",
+  "reader_scenario": "Curious travellers looking for places that feel unlike home.",
+  "share_reason": "Seven different ways of living in extraordinary surroundings.",
+  "slide_count_rationale": "Seven different settlement types plus scenic branded ending; avoid filler.",
+  "caption": "Imagine a home beneath a giant boulder, on a floating island or underground in the desert.\n\n📍 Monsanto, Portugal — Wander lanes where granite boulders become part of the houses.\n📍 Setenil de las Bodegas, Spain — Stop for coffee beneath a rock overhang that shelters an entire street.\n📍 Uros Islands, Peru — Visit communities on Lake Titicaca's floating islands built from totora reeds.\n📍 Civita di Bagnoregio, Italy — Cross a pedestrian bridge to a medieval village above an eroding valley.\n📍 Matmata, Tunisia — Discover traditional Amazigh homes carved around sunken courtyards.\n📍 Giethoorn, Netherlands — Glide past thatched houses and footbridges along the village's canals.\n📍 Coober Pedy, Australia — Spend a night in a dugout beneath the South Australian desert.\n\nWhich would you most like to explore? Save this for a future adventure.\n\nPhotos / Wikimedia Commons: Jules Verne Times Two (julesvernex2.com), Gentle, Einaz80 and KarelJanda, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/; Olga1969 and Kerry Raymond, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/; Robert Linsdell, CC BY 2.0 https://creativecommons.org/licenses/by/2.0/. Cropped, resized and text added; adapted slides and closing composition CC BY-SA 4.0. Full individual sources: https://github.com/benbarraclough/yourtravelatlas-media/blob/main/content/posts/029-extraordinary-places-people-call-home.json\n\n#YourTravelAtlas #UnusualPlaces #TravelDiscovery #ArchitectureTravel #BucketListTravel",
+  "slides": [
+    {
+      "layout": "cover",
+      "heading": "Monsanto, Portugal",
+      "body": "Wander lanes where granite boulders become part of the houses.",
+      "subject": "Monsanto, Portugal",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Monsanto_houses_and_boulders_at_sunset%2C_Aldeia_de_Monsanto%2C_Portugal_julesvernex2.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Monsanto_houses_and_boulders_at_sunset%2C_Aldeia_de_Monsanto%2C_Portugal_julesvernex2.jpg",
+      "photographer": "Jules Verne Times Two",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit_line": "Jules Verne Times Two / julesvernex2.com / CC BY-SA 4.0",
+      "full_credit_line": "Jules Verne Times Two / Monsanto_houses_and_boulders_at_sunset,_Aldeia_de_Monsanto,_Portugal_julesvernex2.jpg / CC BY-SA 4.0 / https://commons.wikimedia.org/wiki/File:Monsanto_houses_and_boulders_at_sunset%2C_Aldeia_de_Monsanto%2C_Portugal_julesvernex2.jpg",
+      "changes": "Crop, resize, text overlay; adapted slides distributed under CC BY-SA 4.0.",
+      "activity_source": "https://www.visitcentrodeportugal.com.pt/en/discover/monsanto/",
+      "fact_checks": [
+        "https://commons.wikimedia.org/wiki/File:Monsanto_houses_and_boulders_at_sunset%2C_Aldeia_de_Monsanto%2C_Portugal_julesvernex2.jpg",
+        "https://www.visitcentrodeportugal.com.pt/en/discover/monsanto/"
+      ],
+      "alt": "Sunset over Monsanto houses and granite boulders",
+      "focus_x": 0.5,
+      "focus_y": 0.5,
+      "review": {
+        "reader_value": "Wander lanes where granite boulders become part of the houses.",
+        "image_context": "Original file page and author/licence metadata checked. Actual source bytes, crop and visual content still require inspection.",
+        "specific_detail": "Named architectural feature and destination activity source.",
+        "distinct_contribution": "Boulder-built village"
+      }
+    },
+    {
+      "layout": "photo",
+      "heading": "Setenil de las Bodegas, Spain",
+      "body": "Stop for coffee beneath a rock overhang that shelters an entire street.",
+      "subject": "Setenil de las Bodegas, Spain",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Streets_of_Setenil.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Streets_of_Setenil.jpg",
+      "photographer": "Olga1969",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "credit_line": "Olga1969 / Wikimedia Commons / CC BY 4.0",
+      "full_credit_line": "Olga1969 / Streets_of_Setenil.jpg / CC BY 4.0 / https://commons.wikimedia.org/wiki/File:Streets_of_Setenil.jpg",
+      "changes": "Crop, resize, text overlay; adapted slides distributed under CC BY-SA 4.0.",
+      "activity_source": "https://turismodesetenil.com/en/",
+      "fact_checks": [
+        "https://commons.wikimedia.org/wiki/File:Streets_of_Setenil.jpg",
+        "https://turismodesetenil.com/en/"
+      ],
+      "alt": "Street in Setenil de las Bodegas",
+      "focus_x": 0.5,
+      "focus_y": 0.5,
+      "review": {
+        "reader_value": "Stop for coffee beneath a rock overhang that shelters an entire street.",
+        "image_context": "Original file page and author/licence metadata checked. Actual source bytes, crop and visual content still require inspection.",
+        "specific_detail": "Named architectural feature and destination activity source.",
+        "distinct_contribution": "Overhanging rock streets"
+      }
+    },
+    {
+      "layout": "photo",
+      "heading": "Uros Islands, Peru",
+      "body": "Visit communities on Lake Titicaca's floating islands built from totora reeds.",
+      "subject": "Uros Islands, Peru",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Uros-floating-islands-puno-peru-aerial.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Uros-floating-islands-puno-peru-aerial.jpg",
+      "photographer": "Gentle",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit_line": "Gentle / Wikimedia Commons / CC BY-SA 4.0",
+      "full_credit_line": "Gentle / Uros-floating-islands-puno-peru-aerial.jpg / CC BY-SA 4.0 / https://commons.wikimedia.org/wiki/File:Uros-floating-islands-puno-peru-aerial.jpg",
+      "changes": "Crop, resize, text overlay; adapted slides distributed under CC BY-SA 4.0.",
+      "activity_source": "https://www.peru.travel/attractions/uros-islands",
+      "fact_checks": [
+        "https://commons.wikimedia.org/wiki/File:Uros-floating-islands-puno-peru-aerial.jpg",
+        "https://www.peru.travel/attractions/uros-islands"
+      ],
+      "alt": "Aerial view of floating Uros islands in Lake Titicaca",
+      "focus_x": 0.5,
+      "focus_y": 0.5,
+      "review": {
+        "reader_value": "Visit communities on Lake Titicaca's floating islands built from totora reeds.",
+        "image_context": "Original file page and author/licence metadata checked. Actual source bytes, crop and visual content still require inspection.",
+        "specific_detail": "Named architectural feature and destination activity source.",
+        "distinct_contribution": "Reed islands"
+      }
+    },
+    {
+      "layout": "photo",
+      "heading": "Civita di Bagnoregio, Italy",
+      "body": "Cross a pedestrian bridge to a medieval village above an eroding valley.",
+      "subject": "Civita di Bagnoregio, Italy",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Civita_di_Bagnoregio_%282022%29_2.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Civita_di_Bagnoregio_%282022%29_2.jpg",
+      "photographer": "Einaz80",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit_line": "Einaz80 / Wikimedia Commons / CC BY-SA 4.0",
+      "full_credit_line": "Einaz80 / Civita_di_Bagnoregio_(2022)_2.jpg / CC BY-SA 4.0 / https://commons.wikimedia.org/wiki/File:Civita_di_Bagnoregio_%282022%29_2.jpg",
+      "changes": "Crop, resize, text overlay; adapted slides distributed under CC BY-SA 4.0.",
+      "activity_source": "https://www.italia.it/en/lazio/bagnoregio/bridge-of-civita-di-bagnoregio",
+      "fact_checks": [
+        "https://commons.wikimedia.org/wiki/File:Civita_di_Bagnoregio_%282022%29_2.jpg",
+        "https://www.italia.it/en/lazio/bagnoregio/bridge-of-civita-di-bagnoregio"
+      ],
+      "alt": "Medieval Civita di Bagnoregio from its access bridge",
+      "focus_x": 0.5,
+      "focus_y": 0.5,
+      "review": {
+        "reader_value": "Cross a pedestrian bridge to a medieval village above an eroding valley.",
+        "image_context": "Original file page and author/licence metadata checked. Actual source bytes, crop and visual content still require inspection.",
+        "specific_detail": "Named architectural feature and destination activity source.",
+        "distinct_contribution": "Hilltop bridge"
+      }
+    },
+    {
+      "layout": "photo",
+      "heading": "Matmata, Tunisia",
+      "body": "Discover traditional Amazigh homes carved around sunken courtyards.",
+      "subject": "Matmata, Tunisia",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Troglodyte_Homes%2C_Matmata_%28150107%29_%289461118937%29.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Troglodyte_Homes%2C_Matmata_%28150107%29_%289461118937%29.jpg",
+      "photographer": "Robert Linsdell",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "credit_line": "Robert Linsdell / Wikimedia Commons / CC BY 2.0",
+      "full_credit_line": "Robert Linsdell / Troglodyte_Homes,_Matmata_(150107)_(9461118937).jpg / CC BY 2.0 / https://commons.wikimedia.org/wiki/File:Troglodyte_Homes%2C_Matmata_%28150107%29_%289461118937%29.jpg",
+      "changes": "Crop, resize, text overlay; adapted slides distributed under CC BY-SA 4.0.",
+      "activity_source": "https://www.tourismtunisia.com/troglodyte-homes-of-matmata-tunisia/",
+      "fact_checks": [
+        "https://commons.wikimedia.org/wiki/File:Troglodyte_Homes%2C_Matmata_%28150107%29_%289461118937%29.jpg",
+        "https://www.tourismtunisia.com/troglodyte-homes-of-matmata-tunisia/"
+      ],
+      "alt": "Historic 1984 photograph of traditional homes in Matmata",
+      "focus_x": 0.5,
+      "focus_y": 0.5,
+      "review": {
+        "reader_value": "Discover traditional Amazigh homes carved around sunken courtyards.",
+        "image_context": "Original file page and author/licence metadata checked. Actual source bytes, crop and visual content still require inspection.",
+        "specific_detail": "Named architectural feature and destination activity source.",
+        "distinct_contribution": "Sunken courtyards"
+      }
+    },
+    {
+      "layout": "photo",
+      "heading": "Giethoorn, Netherlands",
+      "body": "Glide past thatched houses and footbridges along the village's canals.",
+      "subject": "Giethoorn, Netherlands",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Giethoorn_Canal_4.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Giethoorn_Canal_4.jpg",
+      "photographer": "KarelJanda",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit_line": "KarelJanda / Wikimedia Commons / CC BY-SA 4.0",
+      "full_credit_line": "KarelJanda / Giethoorn_Canal_4.jpg / CC BY-SA 4.0 / https://commons.wikimedia.org/wiki/File:Giethoorn_Canal_4.jpg",
+      "changes": "Crop, resize, text overlay; adapted slides distributed under CC BY-SA 4.0.",
+      "activity_source": "https://giethoorn.com/en/",
+      "fact_checks": [
+        "https://commons.wikimedia.org/wiki/File:Giethoorn_Canal_4.jpg",
+        "https://giethoorn.com/en/"
+      ],
+      "alt": "Canal and waterside houses in Giethoorn",
+      "focus_x": 0.5,
+      "focus_y": 0.5,
+      "review": {
+        "reader_value": "Glide past thatched houses and footbridges along the village's canals.",
+        "image_context": "Original file page and author/licence metadata checked. Actual source bytes, crop and visual content still require inspection.",
+        "specific_detail": "Named architectural feature and destination activity source.",
+        "distinct_contribution": "Canal village"
+      }
+    },
+    {
+      "layout": "photo",
+      "heading": "Coober Pedy, Australia",
+      "body": "Spend a night in a dugout beneath the South Australian desert.",
+      "subject": "Coober Pedy, Australia",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Coober_Pedy_underground_motel_room%2C_2007.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Coober_Pedy_underground_motel_room%2C_2007.jpg",
+      "photographer": "Kerry Raymond",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "credit_line": "Kerry Raymond / Wikimedia Commons / CC BY 4.0",
+      "full_credit_line": "Kerry Raymond / Coober_Pedy_underground_motel_room,_2007.jpg / CC BY 4.0 / https://commons.wikimedia.org/wiki/File:Coober_Pedy_underground_motel_room%2C_2007.jpg",
+      "changes": "Crop, resize, text overlay; adapted slides distributed under CC BY-SA 4.0.",
+      "activity_source": "https://southaustralia.com/destinations/flinders-ranges-and-outback/places/coober-pedy",
+      "fact_checks": [
+        "https://commons.wikimedia.org/wiki/File:Coober_Pedy_underground_motel_room%2C_2007.jpg",
+        "https://southaustralia.com/destinations/flinders-ranges-and-outback/places/coober-pedy"
+      ],
+      "alt": "Historic photograph of an underground motel room in Coober Pedy",
+      "focus_x": 0.5,
+      "focus_y": 0.5,
+      "review": {
+        "reader_value": "Spend a night in a dugout beneath the South Australian desert.",
+        "image_context": "Original file page and author/licence metadata checked. Actual source bytes, crop and visual content still require inspection.",
+        "specific_detail": "Named architectural feature and destination activity source.",
+        "distinct_contribution": "Underground lodging"
+      }
+    },
+    {
+      "layout": "brand_end",
+      "subject": "Final scenic brand invitation"
+    }
+  ],
+  "fact_sources": [
+    "https://commons.wikimedia.org/wiki/File:Monsanto_houses_and_boulders_at_sunset%2C_Aldeia_de_Monsanto%2C_Portugal_julesvernex2.jpg",
+    "https://www.visitcentrodeportugal.com.pt/en/discover/monsanto/",
+    "https://commons.wikimedia.org/wiki/File:Streets_of_Setenil.jpg",
+    "https://turismodesetenil.com/en/",
+    "https://commons.wikimedia.org/wiki/File:Uros-floating-islands-puno-peru-aerial.jpg",
+    "https://www.peru.travel/attractions/uros-islands",
+    "https://commons.wikimedia.org/wiki/File:Civita_di_Bagnoregio_%282022%29_2.jpg",
+    "https://www.italia.it/en/lazio/bagnoregio/bridge-of-civita-di-bagnoregio",
+    "https://commons.wikimedia.org/wiki/File:Troglodyte_Homes%2C_Matmata_%28150107%29_%289461118937%29.jpg",
+    "https://www.tourismtunisia.com/troglodyte-homes-of-matmata-tunisia/",
+    "https://commons.wikimedia.org/wiki/File:Giethoorn_Canal_4.jpg",
+    "https://giethoorn.com/en/",
+    "https://commons.wikimedia.org/wiki/File:Coober_Pedy_underground_motel_room%2C_2007.jpg",
+    "https://southaustralia.com/destinations/flinders-ranges-and-outback/places/coober-pedy"
+  ],
+  "caption_review": "Original author and licence pages checked 2 Dec. Monsanto, Civita, Giethoorn and Uros destination sources independently confirmed. Matmata and Coober Pedy imagery is archival and must be assessed/replaced if visually weak; Uros resolution/crop and Setenil exact depicted overhang need visual verification. No routine disclaimer language.",
+  "editorial_verdict": "Render candidate only, not approved for booking. All eight actual pages and activity references require QA."
+}
