@@ -673,7 +673,8 @@ def main(*, strict=False):
                 continue
             build(path)
         except (requests.RequestException, OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
-            errors.append({"slug": path.stem,
+            slug = brief.get("slug", path.stem) if isinstance(brief, dict) else path.stem
+            errors.append({"slug": slug,
                            "status": "blocked_source_download" if isinstance(exc, requests.RequestException) else "blocked_render",
                            "reason": str(exc)[:800]})
             print(f"BLOCKED: {path.name}: {exc}", flush=True)
