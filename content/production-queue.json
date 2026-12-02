@@ -1,6 +1,6 @@
 {
   "version": 9,
-  "updated_at": "2026-12-02: live Metricool reconciliation; November 27, 29 and 30 publication confirmed; zero December upcoming bookings; rainforest stale manifest confirmed after HTTP 429.",
+  "updated_at": "2026-12-02: live Metricool reconciliation; November 27, 29 and 30 publication confirmed; zero December upcoming bookings; rainforest stale manifest confirmed after HTTP 429. Settlements 029 brief committed and render triggered.",
   "mode": "Owner-initiated manual Tuesday production ONLY. No ChatGPT scheduled automations. No still-photo MP4 Reels.",
   "source_of_truth": "Live Metricool for published/scheduled truth; ATLAS_WEEKLY.md for editorial rules. This is a stage-checkpoint ledger, not a publication confirmation.",
   "note": "Live Metricool is authoritative. GitHub Actions render on brief commits; produced assets require actual QA before booking. No unattended scheduled ChatGPT jobs.",
@@ -307,8 +307,9 @@
       "date": "2026-12-04",
       "format": "carousel_POST",
       "hook": "7 Extraordinary Places People Call Home",
-      "stage": "researched_photo_candidates_not_approved",
-      "brief": "docs/reference/UNUSUAL_SETTLEMENTS_2026-11-27.md"
+      "stage": "brief_committed_render_pending_visual_qa",
+      "brief": "content/posts/029-extraordinary-places-people-call-home.json",
+      "next_action": "Inspect all eight finished pages; verify historic Matmata and Coober Pedy shots are compelling, Uros crop resolution, and Setenil subject. Replace if necessary; no scheduling until verified."
     },
     {
       "date": "2026-12-06",
