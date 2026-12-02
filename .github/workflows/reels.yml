@@ -7,54 +7,61 @@ on:
     paths:
       - "content/reels/**"
       - "scripts/render_reel.py"
+      - "scripts/media_source.py"
+      - "scripts/render_output.py"
+      - "scripts/commit_render.sh"
+      - "requirements.txt"
       - ".github/workflows/reels.yml"
 
 permissions:
   contents: write
 
 concurrency:
-  group: travel-carousel-render
+  group: atlas-render-main
   cancel-in-progress: false
 
 jobs:
-  reel:
+  render:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-          persist-credentials: true
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-      - name: Install free dependencies
+      - name: Install render dependencies
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg fonts-dejavu-core
           python -m pip install -r requirements.txt
-      - name: Render against the latest source and commit verified footage
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for attempt in 1 2 3; do
-            git fetch origin main
-            git checkout -B main origin/main
-            python scripts/render_reel.py
-            git add media/reels/
-            if git diff --cached --quiet; then
-              echo "Reels already up-to-date"
-              exit 0
-            fi
-            git commit -m "Render licensed travel Reel assets [skip ci]"
-            if git push origin HEAD:main; then
-              echo "Reel assets committed."
-              exit 0
-            fi
-            echo "Repository changed; retrying from latest main."
-          done
-          echo "Failed to commit after retries" >&2
-          exit 1
+      - uses: actions/cache/restore@v4
+        with:
+          path: .atlas-cache/video
+          key: atlas-reel-sources-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: atlas-reel-sources-v1-
+      - name: Render all eligible briefs
+        id: render
+        continue-on-error: true
+        run: python scripts/render_reel.py
+      - name: Save verified source cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .atlas-cache/video
+          key: atlas-reel-sources-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Upload render diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-render-report
+          path: review/reel-errors.json
+          if-no-files-found: warn
+      - name: Commit completed outputs from this revision
+        run: bash scripts/commit_render.sh "Render travel reel assets" media/reels/ review/reel-errors.json
+      - name: Fail the check if any brief was blocked
+        if: steps.render.outcome == 'failure'
+        run: exit 1

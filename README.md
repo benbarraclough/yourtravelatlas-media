@@ -46,3 +46,7 @@ All six carousels have real 1080×1350 photographs, clear mobile text, and a sou
 **Full annotated change log:** [Final seven-post QA](docs/reviews/ATLAS_TRIPLE_QA_2026-11-17.md). **Source of truth for actual post IDs and statuses:** [production queue](content/production-queue.json); Metricool live always overrides dated snapshots. **Original future content research:** [Travel formats & ideas](docs/reference/TRAVEL_CONTENT_IDEAS_2026-11-17.md).
 
 All seven old Atlas ChatGPT scheduled tasks are paused. Permanent deletion requires the owner to use ChatGPT Tasks (not available via the connected task control); no replacements or autonomous ChatGPT work. **Next owner prompt: Tuesday 24 November** for 30 November–6 December, normally three distinct swipe carousels plus one genuine motion Reel (fourth carousel fallback). No paid tools required.
+
+## Engineering and render recovery
+
+See [AGENTS.md](AGENTS.md) for repository instructions and the [media production runbook](docs/MEDIA_PRODUCTION.md) for local checks, sample renders, cache recovery and GitHub Actions.

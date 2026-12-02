@@ -1,0 +1,5 @@
+__pycache__/
+.venv/
+.atlas-cache/
+.render-locks/
+.*.previous/

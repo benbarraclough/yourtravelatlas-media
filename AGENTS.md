@@ -1,0 +1,9 @@
+# Your Travel Atlas engineering instructions
+
+- Read [ATLAS_WEEKLY.md](ATLAS_WEEKLY.md) for the active editorial policy and [the render runbook](docs/MEDIA_PRODUCTION.md) for engineering commands. Archive documents describe earlier workflows.
+- Keep rendering, editorial approval and Metricool activity distinct. An engineering request authorises local and GitHub review work. Obtain explicit instructions before publishing, scheduling or mutating Metricool.
+- Preserve historical and booked briefs, media paths, assets and booking identifiers. Use an isolated `ATLAS_OUTPUT_DIR` when reproducing an existing edition. Keep test output and the original-source cache out of Git.
+- Use version 8 briefs for new production. Use the existing collection or discovery carousel template with a geographic cover kicker, 8–10 separate portrait JPEGs and a final scenic branded slide. Use genuine footage for Reels, 7–10 shots and a silent portrait H.264 export. If filmed footage is unavailable, use a carousel.
+- Verify the original asset, subject, source page, author, licence and permitted modifications for every photo and clip. Record the exact download URL and independent fact references. Include public credits and Creative Commons attribution, licence and changes where required. Keep identity fixed across retries. Any substitute requires explicit editorial selection and corresponding brief and credit updates.
+- Run the offline checks and inspect each finished slide, the Reel cover and all shot transitions before approval. Verify the output files and manifests and record which checks ran, which sources were blocked and which decisions still require editorial review.
+- Use a separate branch for engineering changes. Keep CI read-only on pull requests. Regenerate from current main following a render push race.
