@@ -6,25 +6,24 @@ Only feed it reviewed manifests whose photo source pages and facts were checked.
 It never publishes posts, pays for APIs, or uses generated landscape images.
 """
 import hashlib
-import io
 import json
 import re
 import sys
-import time
-from email.utils import parsedate_to_datetime
 from pathlib import Path
-from urllib.parse import urlsplit
 
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.media_source import acquire, digest, https_url
+from scripts.render_output import output_root, staged_output
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUT = ROOT / "content" / "posts"
-OUTPUT = ROOT / "media"
+OUTPUT = output_root(ROOT / "media")
 SIZE = (1080, 1350)
 ALLOWED_HOSTS = {"images.unsplash.com", "images.pexels.com", "upload.wikimedia.org", "thumb.wikimedia.org", "live.staticflickr.com"}
-SESSION = requests.Session()
-SESSION.headers.update({"User-Agent": "YourTravelAtlasMediaRenderer/1.0 (public travel magazine)"})
 REGULAR = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 SERIF = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
@@ -38,6 +37,8 @@ def lines_to_fit(draw, message, face, width, max_lines=4):
     words = str(message).strip().split()
     lines, line = [], ""
     for word in words:
+        if draw.textbbox((0, 0), word, font=face)[2] > width:
+            raise ValueError(f"Unbroken text exceeds layout width: {word!r}")
         candidate = f"{line} {word}".strip()
         if draw.textbbox((0, 0), candidate, font=face)[2] <= width:
             line = candidate
@@ -76,49 +77,27 @@ def gradient_overlay(image):
 
 def acquire_photo(item):
     url = item["image_url"]
-    if urlsplit(url).scheme != "https" or urlsplit(url).hostname not in ALLOWED_HOSTS:
-        raise ValueError("Image URL must use HTTPS from a supported photo host")
-    if not item.get("source_page", "").startswith("https://"):
-        raise ValueError("Missing inspectable original photo page")
+    https_url(item.get("source_page", ""))
     if item.get("license") not in ("Unsplash License", "Pexels License", "CC BY 2.0", "CC BY 4.0", "CC BY-SA 4.0", "CC0 1.0"):
         raise ValueError("Unverified or unsupported image licence")
-    if not item.get("photographer") or not item.get("alt") or not item.get("subject"):
+    if any(not item.get(key, "").strip() for key in ("photographer", "alt", "subject")):
         raise ValueError("Missing photographer, description, or independently labelled subject")
-    # Wikimedia asks automated clients to make requests serially and honor throttling.
-    # Pace originals and retry only transient failures, without changing identity or host.
-    commons = urlsplit(url).hostname in {"upload.wikimedia.org", "thumb.wikimedia.org"}
-    if commons:
-        time.sleep(5)
-    for attempt in range(3):
-        response = SESSION.get(url, timeout=45, stream=True)
-        if response.status_code not in (429, 503) or attempt == 2:
-            response.raise_for_status()
-            break
-        retry_after = response.headers.get("Retry-After", "")
-        delay = 30 * (attempt + 1)
-        if retry_after:
-            try:
-                delay = max(delay, float(retry_after))
-            except ValueError:
-                try:
-                    delay = max(delay, parsedate_to_datetime(retry_after).timestamp() - time.time())
-                except (ValueError, TypeError, OverflowError):
-                    pass
-        if delay > 120:
-            response.raise_for_status()  # Defer to a later manually prompted run.
-        response.close()
-        print(f"Source throttled; honoring retry delay of {delay:.0f}s for {urlsplit(url).hostname}", flush=True)
-        time.sleep(delay)
-    if not response.headers.get("Content-Type", "").startswith("image/"):
-        raise ValueError("Photo URL did not return an image")
-    blob = response.raw.read(22_000_001)
-    if len(blob) > 22_000_000:
-        raise ValueError("Photo file too large")
-    original = ImageOps.exif_transpose(Image.open(io.BytesIO(blob)))
-    original.load()
-    if original.width < 1000 or original.height < (600 if item.get("layout") == "landscape" else 850):
-        raise ValueError(f"Source image too small: {original.size} ({url})")
-    return original.convert("RGB"), hashlib.sha256(blob).hexdigest()
+
+    def decode(path):
+        with Image.open(path) as source:
+            # Multi-picture JPEGs can contain a primary photo and auxiliary exposures.
+            # Pillow opens the primary image at frame zero.
+            if source.format not in {"JPEG", "MPO", "PNG", "WEBP", "TIFF", "AVIF"} or (
+                source.format != "MPO" and getattr(source, "is_animated", False)
+            ):
+                raise ValueError(f"Source must be a supported still photograph (received {source.format})")
+            original = ImageOps.exif_transpose(source)
+            if original.width < 1000 or original.height < (600 if item.get("layout") == "landscape" else 850):
+                raise ValueError(f"Source image too small: {original.size} ({url})")
+            return original.convert("RGB")
+
+    _, sha, photo = acquire(url, ALLOWED_HOSTS, "image", 22_000_000, decode)
+    return photo, sha
 
 
 def editorial_text(draw, message, xy, face, width, fill, max_lines=5, gap=8):
@@ -310,7 +289,7 @@ def draw_collection(source, post, item, index, count):
         rows = lines_to_fit(d, title, face, 936, 3)
         a, b = face.getmetrics()
         y = 1190 - len(rows) * (a+b+8)
-        destination = post["category"].split("/")[0].strip().upper()
+        destination = (post.get("cover_country") or post["category"].split("/")[0]).strip().upper()
         if y < 820:
             raise ValueError("Collection hook obscures too much of the photograph")
         editorial_text(d, destination, (72, y-85), font(40), 936, cream, 1)
@@ -371,8 +350,21 @@ def validate_editorial(post):
             if not photographer or photographer.casefold() not in public_caption:
                 raise ValueError(f"Slide {i+1} photographer is missing from public caption credits")
 
+    if post.get("editorial_version", 0) >= 8:
+        if not 8 <= len(post["slides"]) <= 10 or not post.get("cover_country", "").strip():
+            raise ValueError("New carousels require 8–10 slides and a geographic cover kicker")
+        if post["slides"][0].get("layout") != "cover" or any(
+            slide.get("layout") == "cover" for slide in post["slides"][1:]
+        ):
+            raise ValueError("Carousel requires exactly one opening cover")
+
     ctas=sum(s.get("layout") == "cta" for s in post["slides"])
-    if post.get("no_cta") is True:
+    if post["slides"][-1].get("layout") == "brand_end":
+        if ctas:
+            raise ValueError("Scenic closing card cannot be combined with a legacy CTA")
+    elif post.get("editorial_version", 0) >= 8:
+        raise ValueError("New carousels require a final scenic brand_end")
+    elif post.get("no_cta") is True:
         if ctas: raise ValueError("No filler CTA requested; use meaningful visual pages")
     elif post["slides"][-1].get("layout") != "cta" or ctas != 1:
         raise ValueError("Exactly one standard closing card must finish legacy carousels")
@@ -396,8 +388,10 @@ def validate_editorial(post):
             raise ValueError("Supporting slides require valuable on-image detail")
         if slide.get("event_status") and (not slide.get("event_status") or not slide.get("date_label")):
             raise ValueError("Events require dates and confirmed/recurring status")
-        if slide["license"].startswith("CC ") and not all(slide.get(k) for k in ("license_url", "credit_line", "changes")):
-            raise ValueError("Creative Commons images require attribution, licence and changes")
+        if slide["license"].startswith("CC "):
+            if not all(slide.get(k, "").strip() for k in ("license_url", "credit_line", "changes")):
+                raise ValueError("Creative Commons images require attribution, licence and changes")
+            https_url(slide["license_url"])
 
 
 def draw_slide(source, post, item, index, count):
@@ -507,7 +501,6 @@ def draw_brand_end(photos):
 
 def build(path):
     post = json.loads(path.read_text(encoding="utf-8"))
-    validate_editorial(post)
     required = ("issue", "slug", "headline", "dek", "category", "caption", "slides", "fact_sources", "editorial_intent", "share_reason")
     for key in required:
         if not post.get(key):
@@ -526,12 +519,19 @@ def build(path):
     subjects = [x["subject"].strip().casefold() for x in post["slides"] if x.get("layout")!="brand_end"]
     if len(set(urls)) != len(urls) or len(set(subjects)) != len(subjects):
         raise ValueError("Duplicate image or slide subject")
-    out = OUTPUT / post["slug"]
-    out.mkdir(parents=True, exist_ok=True)
-    # A shorter remake must not leave obsolete numbered pages in its output folder.
-    for stale in out.glob("[0-9][0-9].jpg"):
-        if int(stale.stem) > len(post["slides"]):
-            stale.unlink()
+    validate_editorial(post)
+    placeholder = Image.new("RGB", SIZE)
+    for index, item in enumerate(post["slides"]):
+        if item.get("layout") != "brand_end":
+            try:
+                draw_slide(placeholder, post, item, index, len(post["slides"]))
+            except (ValueError, KeyError, TypeError) as exc:
+                raise ValueError(f"Slide {index+1} layout: {exc}") from exc
+    with staged_output(OUTPUT / post["slug"]) as out:
+        render_carousel(path, post, out)
+
+
+def render_carousel(path, post, out):
     evidence = []
     photos=[]
     print(f"Rendering {post['slug']}: {len(post['slides'])} slides", flush=True)
@@ -542,7 +542,7 @@ def build(path):
             filename=f"{i+1:02d}.jpg"
             slide.save(out / filename, "JPEG",quality=91,optimize=True,subsampling=0)
             evidence.append({"layout":"brand_end","subject":"Fill your feed with wonder","file":filename,
-              "source_pages":[x.get("source_page") for x in post["slides"][:-1]],
+              "source_pages":[post["slides"][j]["source_page"] for j in (0, len(photos)//2, len(photos)-1)],
               "output_sha256":hashlib.sha256((out / filename).read_bytes()).hexdigest(),"size":list(SIZE),
               "rights":"Recomposed only from earlier licensed photographs in the same carousel"})
             print(f"  {filename} - branded scenic ending",flush=True)
@@ -557,15 +557,20 @@ def build(path):
             item.get("tip", ""), flags=re.IGNORECASE,
         ):
             raise ValueError(f"Slide {i+1}: move safety or access warnings to caption: {item['tip']}")
-        photo, sha = acquire_photo(item)
+        try:
+            photo, sha = acquire_photo(item)
+            slide = draw_slide(photo, post, item, i, len(post["slides"]))
+        except requests.RequestException as exc:
+            raise requests.RequestException(f"Slide {i+1} ({item['subject']}): {exc}") from exc
+        except (OSError, ValueError) as exc:
+            raise ValueError(f"Slide {i+1} ({item['subject']}): {exc}") from exc
         photos.append(photo)
         if sha in hashes:
             raise ValueError("Source photo reused in carousel")
         hashes.add(sha)
-        slide = draw_slide(photo, post, item, i, len(post["slides"]))
         filename = f"{i+1:02d}.jpg"
         slide.save(out / filename, "JPEG", quality=91, optimize=True, subsampling=0)
-        evidence.append({k: item[k] for k in ("subject", "source_page", "photographer", "license", "alt", "activity_source")})
+        evidence.append({k: item[k] for k in ("subject", "source_page", "image_url", "photographer", "license", "alt", "activity_source")})
         evidence[-1].update({"file": filename, "source_sha256": sha, "output_sha256": hashlib.sha256((out / filename).read_bytes()).hexdigest(), "size": list(SIZE)})
         for key in ("layout", "body", "detail", "date_label", "event_status", "photo_note", "license_url", "credit_line", "changes", "review", "fact_checks"):
             if key in item:
@@ -581,7 +586,22 @@ def build(path):
         "editorial_intent": post["editorial_intent"], "share_reason": post["share_reason"],
         "slides": evidence,
     }
+    validate_jpegs(out, evidence, len(post["slides"]))
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def validate_jpegs(out, entries, count):
+    expected = [f"{i+1:02d}.jpg" for i in range(count)]
+    if [item["file"] for item in entries] != expected or sorted(p.name for p in out.glob("[0-9][0-9].jpg")) != expected:
+        raise ValueError("Missing, extra or out-of-order carousel slides")
+    for item in entries:
+        file = out / item["file"]
+        with Image.open(file) as image:
+            if image.format != "JPEG" or image.size != SIZE or item["size"] != list(SIZE):
+                raise ValueError(f"{file.name} must be a 1080×1350 JPEG")
+            image.load()
+        if digest(file) != item["output_sha256"]:
+            raise ValueError(f"Checksum mismatch for {file.name}")
 
 
 def render_is_current(path, brief):
@@ -591,25 +611,19 @@ def render_is_current(path, brief):
         manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
         if manifest.get("brief_sha256") != hashlib.sha256(path.read_bytes()).hexdigest():
             return False
-        entries = manifest.get("slides", [])
-        expected = [f"{i+1:02d}.jpg" for i in range(len(brief["slides"]))]
-        if [item.get("file") for item in entries] != expected:
+        if manifest.get("caption") != brief.get("caption"):
             return False
-        if sorted(p.name for p in out.glob("[0-9][0-9].jpg")) != expected:
-            return False
-        for item in entries:
-            if item.get("size") != list(SIZE):
-                return False
-            if hashlib.sha256((out / item["file"]).read_bytes()).hexdigest() != item.get("output_sha256"):
-                return False
+        validate_jpegs(out, manifest["slides"], len(brief["slides"]))
         return True
     except (OSError, ValueError, TypeError, KeyError, AttributeError):
         return False
 
 
-def main():
+def main(*, strict=False):
     files = sorted(INPUT.glob("*.json"))
     if len(sys.argv) > 1:
+        if any(not re.fullmatch(r"[0-9]{3}-[a-z0-9-]+", slug) for slug in sys.argv[1:]):
+            raise ValueError("Expected carousel slugs from content/posts")
         files = [INPUT / f"{name}.json" for name in sys.argv[1:]]
     if not files:
         print("No post JSON found; no media generated.")
@@ -620,7 +634,12 @@ def main():
     used_issues = {}
     used_collections = {1: "published Faroe Islands"}
     for path in all_paths:
-        post = json.loads(path.read_text(encoding="utf-8"))
+        try:
+            post = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue  # The selected render reports its own unreadable brief.
+        if not isinstance(post, dict):
+            continue
         if post.get("content_type") == "collection":
             collection = post.get("collection_number")
             if collection in used_collections:
@@ -633,29 +652,36 @@ def main():
         for slide in post.get("slides", []):
             if slide.get("layout") == "brand_end": continue
             src = slide.get("image_url", "").split("?")[0]
+            if not src:
+                continue  # Required source fields are reported against the affected slide.
             if src in used_images:
                 raise ValueError(f"Photo reused between issues: {path} and {used_images[src]}")
             used_images[src] = path
-    network_errors = []
+    errors = []
     for path in files:
-        brief = json.loads(path.read_text(encoding="utf-8"))
-        if len(sys.argv) == 1 and brief.get("editorial_version", 0) < 7 and brief.get("public_numbers") is not False:
-            print(f"PRESERVE LEGACY CAROUSEL: {path.name}")
-            continue
-        if len(sys.argv) == 1 and render_is_current(path, brief):
-            print(f"UNCHANGED VERIFIED RENDER: {path.name}", flush=True)
-            continue
+        brief = {}
         try:
+            brief = json.loads(path.read_text(encoding="utf-8"))
+            if OUTPUT == ROOT / "media" and (brief.get("editorial_status") == "approved_scheduled" or brief.get("issue") == 1):
+                print(f"PRESERVE HISTORIC OR BOOKED CAROUSEL: {path.name}")
+                continue
+            if len(sys.argv) == 1 and brief.get("editorial_version", 0) < 7 and brief.get("public_numbers") is not False:
+                print(f"PRESERVE LEGACY CAROUSEL: {path.name}")
+                continue
+            if len(sys.argv) == 1 and render_is_current(path, brief):
+                print(f"UNCHANGED VERIFIED RENDER: {path.name}", flush=True)
+                continue
             build(path)
-        except requests.RequestException as exc:
-            network_errors.append({"slug": brief["slug"], "status": "blocked_source_download",
-                                   "brief_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                                   "reason": str(exc)[:500]})
-            print(f"BLOCKED SOURCE: {path.name}: {exc}", flush=True)
-    report = ROOT / "review" / "render-errors.json"
+        except (requests.RequestException, OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            errors.append({"slug": path.stem,
+                           "status": "blocked_source_download" if isinstance(exc, requests.RequestException) else "blocked_render",
+                           "reason": str(exc)[:800]})
+            print(f"BLOCKED: {path.name}: {exc}", flush=True)
+    report = (ROOT / "review" if OUTPUT == ROOT / "media" or not strict else OUTPUT) / "render-errors.json"
     report.parent.mkdir(parents=True, exist_ok=True)
-    report.write_text(json.dumps(network_errors, indent=2) + "\n")
+    report.write_text(json.dumps(errors, indent=2) + "\n")
+    return int(bool(errors))
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main(strict=True))
