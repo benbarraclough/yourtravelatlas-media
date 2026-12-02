@@ -1,5 +1,5 @@
 {
-  "snapshot_date": "2026-11-27 live queue and performance recovery",
+  "snapshot_date": "2026-12-02 live Metricool and render reconciliation",
   "timezone": "Europe/London",
   "source_of_truth": {
     "operating_policy": "ATLAS_WEEKLY.md",
@@ -67,38 +67,41 @@
       "name": "Desert coastlines",
       "date": "2026-11-25",
       "verification": "2026-11-27 Metricool feed analytics"
-    }
-  ],
-  "known_pending_at_snapshot": [
-    {
-      "name": "From limestone islands to a cave big enough to camp in, Vietnam has ex",
-      "date": "2026-11-27T19:00:00 Europe/London",
-      "format": "carousel_POST",
-      "metricool_post_id": 431694299,
-      "metricool_uuid": "-7665823664039377160",
-      "asset_count": 9
     },
     {
-      "name": "Five Cappadocia experiences worth planning a trip around. 🇹🇷",
-      "date": "2026-11-29T19:00:00 Europe/London",
-      "format": "genuine_moving_video_REEL",
-      "metricool_post_id": 431589392,
-      "metricool_uuid": "-406218192588947160",
-      "asset_count": 8
+      "name": "Vietnam",
+      "date": "2026-11-27",
+      "verification": "2026-12-02 Metricool organic analytics",
+      "reach": 2
+    },
+    {
+      "name": "Cappadocia Reel",
+      "date": "2026-11-29",
+      "verification": "2026-12-02 Metricool organic analytics",
+      "reach": 36
+    },
+    {
+      "name": "São Miguel",
+      "date": "2026-11-30",
+      "verification": "2026-12-02 Metricool organic analytics",
+      "reach": 2
     }
   ],
+  "known_pending_at_snapshot": [],
   "next_run_priority": {
     "week": "2026-11-30 to 2026-12-06",
+    "already_published": 1,
     "already_booked": 0,
-    "remaining_to_schedule": 4,
-    "focus": "Finish 027 São Miguel carousel and verify actual render; produce two more specific, distinctive swipe carousels and one genuine moving-footage Reel. Preserve no-music and brand closing requirements."
+    "remaining_to_schedule": 3,
+    "focus": "Verify rainforest retry manifest (old render stale after 429), inspect settlements 029 render, then complete real Uyuni moving footage or use carousel fallback. Never backdate or book unreviewed files."
   },
   "capacity": {
     "max_calendar_month": 20,
     "november_minimum_confirmed": 13,
     "november_pending": 2,
     "november_count_note": "10 November feed posts and 1 reel returned by analytics plus 2 pending; previous 17 Nov snapshot counted Philippines as published but it was not returned in this analytics query. Exact planner quota not independently verified; don't book additional November posts until reconciled.",
-    "december_pending": 0
+    "december_pending": 0,
+    "december_count_note": "Dec 1–31 upcoming schedule empty; Dec 1–2 feed and reel analytics returned no posts. Recheck both before first booking; calendar-month cap 20."
   },
   "retired_material": "See content/archive/ and docs/history/. All still-photo MP4/slideshow reels remain retired; native swipe carousels only for stills.",
   "test_status": "17 Nov final manual triple QA: all 7 scheduled upcoming posts verified live PENDING, autoPublish true, draft false, six carousels 8–9 photo pages with branded ending and one authentic silent eight-shot footage Reel; corrected Indonesia, desert, Madeira and Vietnam and full change log stored at content/reviews/2026-11-17-seven-upcoming-posts-final-quality-audit.md.",
@@ -110,25 +113,21 @@
     "permanent_delete_via_connector": false,
     "render": "GitHub Actions on commit",
     "quality_gate": "Actual outputs/source/caption rights and mobile layout must be checked before scheduling",
-    "next_session": "Tuesday 24 Nov"
+    "next_session": "Next owner prompt; manual only"
   },
   "qa_report": "docs/audits/2026-11-17-triple-check-publishing-audit.md",
   "last_review": "docs/reviews/ATLAS_TRIPLE_QA_2026-11-17.md",
   "audit_log": "content/reviews/2026-11-17-seven-upcoming-posts-final-quality-audit.md",
   "performance_snapshot": {
-    "date": "2026-11-27",
+    "date": "2026-12-02",
     "source": "Metricool organic feed and reel analytics",
     "reach": {
-      "Iceland_reel": 112,
-      "New_Zealand": 39,
-      "Japan": 26,
-      "Amalfi": 3,
-      "mountain_views": 2,
-      "winter": 3,
-      "Madeira": 2,
-      "Indonesia": 2,
-      "desert_coast": 1
+      "Vietnam": 2,
+      "Cappadocia_reel": 36,
+      "Sao_Miguel": 2
     },
-    "note": "Small sample and unequal post ages; cannot infer causality. Recent feed posts have zero saves/shares. Compare future posts at equal age where possible; prioritize experience-led hooks and authentic motion."
+    "saves": 0,
+    "shares": 0,
+    "note": "Small sample, unequal post ages; reach alone does not prove a format effect. No December upcoming posts."
   }
 }
