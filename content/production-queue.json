@@ -1,6 +1,6 @@
 {
-  "version": 8,
-  "updated_at": "2026-11-27: both manifests complete; São Miguel booked and re-fetched; 15 November planner entries (including one published warning), zero December; rainforest visual review held for stronger imagery.",
+  "version": 9,
+  "updated_at": "2026-12-02: live Metricool reconciliation; November 27, 29 and 30 publication confirmed; zero December upcoming bookings; rainforest stale manifest confirmed after HTTP 429.",
   "mode": "Owner-initiated manual Tuesday production ONLY. No ChatGPT scheduled automations. No still-photo MP4 Reels.",
   "source_of_truth": "Live Metricool for published/scheduled truth; ATLAS_WEEKLY.md for editorial rules. This is a stage-checkpoint ledger, not a publication confirmation.",
   "note": "Live Metricool is authoritative. GitHub Actions render on brief commits; produced assets require actual QA before booking. No unattended scheduled ChatGPT jobs.",
@@ -128,40 +128,40 @@
       "id": "017-vietnam-six-places-carousel",
       "type": "carousel_POST",
       "target_week": "2026-11-23/2026-11-29",
-      "stage": "scheduled_pending",
+      "stage": "published",
       "verified": true,
       "brief": "content/posts/017-vietnam-six-places-carousel.json",
       "rendered_asset": "media/017-vietnam-six-places-carousel/",
       "source_qa": "2026-11-17 triple QA: all actual rendered pages reviewed; specific findings and fixes at docs/reviews/ATLAS_TRIPLE_QA_2026-11-17.md. Confirmed original UUID, source-based caption, 9 live media file(s), provider PENDING, autoPublish true, draft false. Branded scenic final slide present, original rights/credits/alt and on-image details inspected.",
-      "next_action": "No further editorial actions; check real publication next owner-prompted Tuesday and use audit log for changes.",
+      "next_action": "Assess performance; no duplicate booking.",
       "scheduled_for": "2026-11-27T19:00:00 Europe/London",
       "metricool_post_id": 431694299,
       "metricool_uuid": "-7665823664039377160",
-      "metricool_status": "PENDING",
+      "metricool_status": "PUBLISHED",
       "autoPublish": true,
       "draft": false,
       "planner_url": "https://app.metricool.com/planner/calendar?blogId=7717708&openWithPostUuid=-7665823664039377160",
-      "last_verified": "2026-11-27: pending, autoPublish true and draft false in live Metricool; prior rendered QA not repeated in this session.",
+      "last_verified": "2026-12-02 via matching Metricool organic analytics",
       "qa_review": "2026-11-17 triple check; see content/reviews/2026-11-17-seven-upcoming-posts-final-quality-audit.md"
     },
     {
       "id": "014-cappadocia-beyond-balloons",
       "type": "genuine_moving_video_REEL",
       "target_week": "2026-11-23/2026-11-29",
-      "stage": "scheduled_pending",
+      "stage": "published",
       "verified": true,
       "brief": "content/reels/014-cappadocia-beyond-balloons.json",
       "rendered_asset": "media/reels/014-cappadocia-beyond-balloons/",
       "source_qa": "2026-11-17 triple QA: all actual rendered pages reviewed; specific findings and fixes at docs/reviews/ATLAS_TRIPLE_QA_2026-11-17.md. Confirmed original UUID, source-based caption, 1 live media file(s), provider PENDING, autoPublish true, draft false. 8 licensed real Pexels motion clips, 25.1 s, no audio; storyboard and first frame checked.",
-      "next_action": "No further editorial actions; check real publication next owner-prompted Tuesday and use audit log for changes.",
+      "next_action": "Assess performance; no duplicate booking.",
       "scheduled_for": "2026-11-29T19:00:00 Europe/London",
       "metricool_post_id": 431589392,
       "metricool_uuid": "-406218192588947160",
-      "metricool_status": "PENDING",
+      "metricool_status": "PUBLISHED",
       "autoPublish": true,
       "draft": false,
       "planner_url": "https://app.metricool.com/planner/calendar?blogId=7717708&openWithPostUuid=-406218192588947160",
-      "last_verified": "2026-11-27: pending, autoPublish true and draft false in live Metricool; prior rendered QA not repeated in this session.",
+      "last_verified": "2026-12-02 via matching Metricool organic analytics",
       "qa_review": "2026-11-17 triple check; see content/reviews/2026-11-17-seven-upcoming-posts-final-quality-audit.md"
     },
     {
@@ -169,15 +169,15 @@
       "type": "carousel_POST",
       "target_week": "2026-11-30/2026-12-06",
       "target_slot": "2026-11-30T19:00:00 Europe/London",
-      "stage": "scheduled_pending",
+      "stage": "published",
       "brief": "content/posts/027-sao-miguel-volcanic-island.json",
       "verified": true,
-      "next_action": "Check publication status after slot; review Nov25 Instagram restriction warning in account status; no duplicate booking.",
-      "last_verified": "2026-11-27T16:09:00Z",
+      "next_action": "Assess performance; no duplicate booking.",
+      "last_verified": "2026-12-02 via matching Metricool organic analytics",
       "scheduled_for": "2026-11-30T19:00:00 Europe/London",
       "metricool_post_id": 444572455,
       "metricool_uuid": "-5540846106703477972",
-      "metricool_status": "PENDING",
+      "metricool_status": "PUBLISHED",
       "autoPublish": true,
       "draft": false,
       "planner_url": "https://app.metricool.com/planner/calendar?blogId=7717708&openWithPostUuid=-5540846106703477972",
@@ -213,13 +213,14 @@
   "next_target": {
     "week_start": "2026-11-30",
     "week_end": "2026-12-06",
-    "expected": "Owner prompts Tuesday 24 November and may issue continue manually",
+    "already_published": 1,
     "already_booked": 0,
-    "remaining_to_schedule": 4,
+    "remaining_to_schedule": 3,
     "priorities": [
-      "On 24 Nov check live Metricool for actual statuses and 20-post November quota; avoid duplicates.",
-      "Produce four posts, default 3 distinctive photo carousels (8–10 pages with last Fill Your Feed With Wonder scenic brand ending) plus 1 real 7–10-clip moving-footage Reel; if no footage, fourth carousel, never a still slideshow Reel.",
-      "Use newly saved externally sourced editorial idea library and independent rights-verified original visuals; prioritize real engagement, not filler quantity."
+      "Do not backdate; next available slots from December 3 onward, if QA passes.",
+      "Rainforest 028: new render must match brief and updated gorilla credit; previous successful workflow actually logged HTTP 429 and skipped stale preview.",
+      "Unusual settlements: complete factual/source and actual visual verification before rendering.",
+      "Uyuni: actual moving clips, author/licence and technical QA; fallback carousel if genuine footage fails."
     ]
   },
   "checks": [
@@ -230,7 +231,7 @@
     "Only mark scheduled when Metricool confirms PENDING, draft false and autoPublish true",
     "Owner prompts manually on Tuesday and follows up when needed"
   ],
-  "last_verified_metricool": "17 Nov final audit: 7 published, 7 upcoming PENDING, 14 of 20 November slots allocated, six left. All six live carousel captions equal GitHub source brief and rendered manifest, all images 8–9 per post incl scenic branded ending, one genuine silent eight-shot Cappadocia Reel. All autoPublish=true/draft=false. See content/reviews/2026-11-17-seven-upcoming-posts-final-quality-audit.md.",
+  "last_verified_metricool": "2026-12-02: December upcoming query empty; November 27 Vietnam (reach 2), 29 Cappadocia (reach 36), 30 Sao Miguel (reach 2) confirmed in feed/reel analytics; 0 saves/shares each. December published count still requires full month analytics before first booking.",
   "deferred_concepts": [
     {
       "id": "socotra-island-previously-researched",
@@ -282,10 +283,9 @@
     }
   ],
   "manual_handover": {
-    "date": "2026-11-17",
-    "status": "Complete: all 7 upcoming posts editorial, visual, factual, source/rights and Metricool QA checked; corrections uploaded in place, no duplicates or new Atlas automations.",
-    "last_completed_step": "Improved Indonesia duplicate, Madeira waterfall, desert dune and Vietnam Train Street access; updated alt text and captions; hardened GitHub render push; completed full repo audit log.",
-    "next_action": "Owner prompts manually Tuesday 24 Nov for next four posts and live performance checks."
+    "date": "2026-12-02",
+    "status": "Live reconciliation complete, rainforest retry triggered; no December posts booked.",
+    "next_action": "Verify new render and complete actual image QA before scheduling. Finish settlements and Uyuni next."
   },
   "archived_candidates": [
     {
@@ -296,12 +296,12 @@
   "qa_report": "docs/audits/2026-11-17-triple-check-publishing-audit.md",
   "recovery_plan": [
     {
-      "date": "2026-12-02",
+      "date": "2026-12-03 (provisional only)",
       "format": "carousel_POST",
       "hook": "7 places where you can walk through a jungle",
-      "stage": "rendered_visual_qa_improvements_required",
+      "stage": "blocked_source_download_stale_render_retry_triggered",
       "brief": "content/posts/028-seven-rainforest-walks.json",
-      "next_action": "Replace weak supporting photos: metal-heavy Sepilok bridge; generic Amazon vegetation, Sinharaja tree view and Bwindi tree. Prioritize real walk/experience context. Daintree path and Khao Sok also assess. Do not book before stronger visuals."
+      "next_action": "Verify fresh manifest and actual files after retry; old manifest lists Ugpics tree, new brief Giles Laurent gorilla. Improve supporting photographs as needed. No warning copy. Do not schedule stale output."
     },
     {
       "date": "2026-12-04",
